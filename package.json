@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "keywords": [],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Tsuiqg <i@tsuiqg.de>",
   "repository": "github:cuiqg/oxc-config",
   "type": "module",
