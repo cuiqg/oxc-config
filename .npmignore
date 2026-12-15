@@ -1,2 +1,6 @@
 *.config.ts
 .vscode
+.editorconfig
+.gitattributes
+pnpm-workspace.yaml
+tsconfig.json
