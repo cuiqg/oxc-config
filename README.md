@@ -71,8 +71,8 @@ export default defineConfig({
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
     "source.format.oxc": "explicit",
-    "source.fixAll.oxc": "always"
-  }
+    "source.fixAll.oxc": "always",
+  },
 }
 ```
 
@@ -80,16 +80,16 @@ export default defineConfig({
 
 ### `fmtConfig`
 
-| 选项 | 值 |
-| --- | --- |
-| 缩进 | 2 空格，不用 Tab（`tabWidth: 2` / `useTabs: false`） |
-| 行宽 | `printWidth: 120` |
-| 引号 | 单引号 `singleQuote: true` |
-| 分号 | 不使用 `semi: false` |
-| 尾随逗号 | `es5` |
-| 换行符 | `lf`，文件末尾保留换行 |
-| 属性换行 | 单个属性独占一行 `singleAttributePerLine: true` |
-| 排序 | 导入、Tailwind 类名、`package.json` 均自动排序 |
+| 选项     | 值                                                   |
+| -------- | ---------------------------------------------------- |
+| 缩进     | 2 空格，不用 Tab（`tabWidth: 2` / `useTabs: false`） |
+| 行宽     | `printWidth: 120`                                    |
+| 引号     | 单引号 `singleQuote: true`                           |
+| 分号     | 不使用 `semi: false`                                 |
+| 尾随逗号 | `es5`                                                |
+| 换行符   | `lf`，文件末尾保留换行                               |
+| 属性换行 | 单个属性独占一行 `singleAttributePerLine: true`      |
+| 排序     | 导入、Tailwind 类名、`package.json` 均自动排序       |
 
 ### `lintConfig`
 
@@ -113,7 +113,3 @@ pnpm fmt        # 格式化本仓库
 pnpm fmt:check  # 只校验格式
 pnpm release    # bumpp 升级版本号并打 tag
 ```
-
-## 许可证
-
-本项目为专有软件，不授予任何使用许可（`UNLICENSED`），详见 [LICENSE](./LICENSE)。
