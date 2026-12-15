@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+
+update:
+  ignoreDeps:
+    - typescript@7
