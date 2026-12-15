@@ -19,9 +19,9 @@
     "registry": "https://registry.npmjs.org"
   },
   "scripts": {
-    "dev": "pnpm dlx oxlint-config-inspector dev",
+    "dev": "tsdown --watch",
     "build": "tsdown",
-    "release": "bumpp",
+    "release": "bumpp && pnpm publish",
     "prepublishOnly": "pnpm build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
