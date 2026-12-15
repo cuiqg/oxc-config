@@ -116,4 +116,4 @@ pnpm release    # bumpp 升级版本号并打 tag
 
 ## 许可证
 
-[MIT](./LICENSE)
+本项目为专有软件，不授予任何使用许可（`UNLICENSED`），详见 [LICENSE](./LICENSE)。
