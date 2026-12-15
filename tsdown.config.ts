@@ -8,6 +8,5 @@ export default defineConfig({
   platform: 'node',
   minify: true,
   exports: true,
-  watch: true,
   dts: true,
 })
