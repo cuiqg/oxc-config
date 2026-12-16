@@ -1,4 +1,4 @@
-import type { OxfmtConfig } from "oxfmt";
+import type { OxfmtConfig } from 'oxfmt'
 
 export const fmtConfig: OxfmtConfig = {
   printWidth: 120,
@@ -7,23 +7,23 @@ export const fmtConfig: OxfmtConfig = {
   semi: false,
   singleQuote: true,
   singleAttributePerLine: true,
-  arrowParens: "always",
-  quoteProps: "as-needed",
-  trailingComma: "es5",
+  arrowParens: 'always',
+  quoteProps: 'as-needed',
+  trailingComma: 'es5',
   bracketSameLine: false,
   bracketSpacing: true,
-  endOfLine: "lf",
-  embeddedLanguageFormatting: "auto",
-  htmlWhitespaceSensitivity: "css",
+  endOfLine: 'lf',
+  embeddedLanguageFormatting: 'auto',
+  htmlWhitespaceSensitivity: 'css',
   insertFinalNewline: true,
   ignorePatterns: [],
-  objectWrap: "preserve",
+  objectWrap: 'preserve',
   overrides: [],
   jsdoc: true,
   associations: [],
   sortImports: true,
   sortTailwindcss: true,
   sortPackageJson: true,
-};
+}
 
-export default fmtConfig;
+export default fmtConfig

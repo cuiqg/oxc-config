@@ -1,2 +1,2 @@
-export * from "./fmt";
-export * from "./lint";
+export * from './fmt'
+export * from './lint'
