@@ -1,7 +1,7 @@
 {
   "name": "@cuiqg/oxc-config",
   "version": "1.0.4",
-  "description": "",
+  "description": "oxc shared config for @cuiqg",
   "keywords": [],
   "license": "UNLICENSED",
   "author": "Tsuiqg <i@tsuiqg.de>",
@@ -19,12 +19,13 @@
   },
   "publishConfig": {
     "access": "public",
+    "provenance": true,
     "registry": "https://registry.npmjs.org"
   },
   "scripts": {
     "dev": "tsdown --watch",
     "build": "tsdown",
-    "release": "bumpp && pnpm publish",
+    "release": "bumpp",
     "prepublishOnly": "pnpm build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",

@@ -20,7 +20,7 @@
 - `pnpm build` — 构建到 `dist/`，一次性完成并退出。
 - `pnpm lint` / `pnpm lint:fix` — 检查/修复本仓库的 lint 问题。
 - `pnpm fmt` / `pnpm fmt:check` — 格式化/校验格式。
-- `pnpm release` — `bumpp && pnpm publish`，升级版本号并发布；`prepublishOnly` 会先执行构建。
+- `pnpm release` — 仅执行 `bumpp`：升级版本、提交并推送 `v*` 标签；发布由 `.github/workflows/publisher.yaml` 在标签推送后执行。
 
 没有测试框架或测试脚本；`pnpm lint` 与 `pnpm fmt:check` 是仅有的校验。
 
