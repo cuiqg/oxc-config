@@ -39,6 +39,6 @@
 - 代码风格遵循 `fmtConfig`：单引号、无分号、2 空格缩进、120 列宽、LF 换行、导入自动排序。
 - **不要在 `tsdown.config.ts` 中设置 `watch: true`**。监听模式只放在 `pnpm dev` 脚本里；否则 `pnpm build` 和 `pnpm publish` 会一直不退出。
 - 发布内容由 `package.json` 的 `files: ["dist"]` 白名单控制；npm 会自动带上 `package.json`、`README.md`、`LICENSE`。需要发布新文件时更新该白名单，而不是依赖 `.gitignore`。
-- 发布目标由 `publishConfig.registry`（`https://registry.npmjs.org`）决定，即使本地全局 registry 是 npmmirror 也不会用到它。发布前确认 npmjs.org 的认证有效。
+- 发布目标由 `publishConfig.registry`（`https://registry.npmjs.org`）决定，即使本地全局 registry 是 npmmirror 也不会用到它。CI 使用 npm Trusted Publishing（OIDC），不需要 `NPM_TOKEN`；需在 npmjs.com 配置 Trusted Publisher 并允许 `npm publish`。
 - 修改配置内容时，同步更新 `README.md` 中的说明。
 - 提交前运行 `pnpm build`、`pnpm lint`、`pnpm fmt:check`。
