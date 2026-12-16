@@ -1,4 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/tsconfig",
-  "extends": ["@cuiqg/tsc-config"]
+  "extends": ["@cuiqg/tsc-config"],
+  "include": ["src/**/*.ts", "*.config.ts"],
+  "exclude": ["dist", "node_modules"]
 }

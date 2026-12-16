@@ -1,4 +1,4 @@
-# oxc-config
+# @cuiqg/oxc-config
 
 为 [oxlint](https://oxc.rs) 与 [oxfmt](https://oxc.rs) 准备的共享配置集合。
 
@@ -7,33 +7,45 @@
 ## 特性
 
 - **开箱即用**：`fmtConfig` / `lintConfig` 两个对象，直接展开进项目的 `oxlint.config.ts` / `oxfmt.config.ts`
+- **多入口导出**：可整包导入，也可只导入 `fmt` 或 `lint`；同时发布 JSONC 版本
 - **类型安全**：基于 oxlint、oxfmt 官方配置类型（`OxlintConfig` / `OxfmtConfig`）编写，改错字段会有类型提示
 - **插件齐全**：内置 `unicorn`、`oxc`、`vue`、`import`、`node`、`eslint`、`promise` 插件集
 - **约定好的风格**：单引号、无分号、2 空格缩进、120 列宽、LF 换行、导入自动排序等
-- **纯 ESM**：仅导出 ESM，体积经 minify 处理，零运行时依赖
+- **纯 ESM**：仅导出 ESM，体积经 minify 处理，零运行时依赖（`oxlint` / `oxfmt` 为 peer 依赖）
 
 ## 安装
 
 ```bash
-pnpm add -D oxc-config oxlint oxfmt
+pnpm add -D @cuiqg/oxc-config oxlint oxfmt
 # 或者
-npm i -D oxc-config oxlint oxfmt
+npm i -D @cuiqg/oxc-config oxlint oxfmt
 ```
 
 `oxlint` 与 `oxfmt` 是 peer 依赖，需要在使用方项目里自行安装。
+
+## 导出入口
+
+| 子路径                             | 内容                       |
+| ---------------------------------- | -------------------------- |
+| `@cuiqg/oxc-config`                | `fmtConfig` + `lintConfig` |
+| `@cuiqg/oxc-config/fmt`            | 仅 `fmtConfig`             |
+| `@cuiqg/oxc-config/lint`           | 仅 `lintConfig`            |
+| `@cuiqg/oxc-config/oxlintrc.jsonc` | Oxlint 的 JSONC 配置       |
+| `@cuiqg/oxc-config/oxfmtrc.jsonc`  | Oxfmt 的 JSONC 配置        |
 
 ## 使用
 
 ### oxlint
 
+在 `oxlint.config.ts` 中：
+
 ```ts
-// oxlint.config.ts
-import { defineConfig } from "oxlint";
-import { lintConfig } from "oxc-config";
+import { lintConfig } from '@cuiqg/oxc-config/lint'
+import { defineConfig } from 'oxlint'
 
 export default defineConfig({
   ...lintConfig,
-});
+})
 ```
 
 需要覆盖个别规则时，展开后再追加即可：
@@ -43,22 +55,34 @@ export default defineConfig({
   ...lintConfig,
   rules: {
     ...lintConfig.rules,
-    "no-console": "off",
+    'no-console': 'off',
   },
-});
+})
+```
+
+也可以直接使用构建时生成的 JSONC 配置：
+
+```jsonc
+// oxlint.config.jsonc
+{
+  "extends": ["@cuiqg/oxc-config/oxlintrc.jsonc"],
+}
 ```
 
 ### oxfmt
 
+在 `oxfmt.config.ts` 中：
+
 ```ts
-// oxfmt.config.ts
-import { defineConfig } from "oxfmt";
-import { fmtConfig } from "oxc-config";
+import { fmtConfig } from '@cuiqg/oxc-config/fmt'
+import { defineConfig } from 'oxfmt'
 
 export default defineConfig({
   ...fmtConfig,
-});
+})
 ```
+
+`oxfmtrc.jsonc` 随包发布，可按 Oxfmt 支持的配置文件格式直接引用或复制。
 
 ### 在编辑器里生效
 
@@ -100,16 +124,3 @@ export default defineConfig({
   - `stylistic/array-bracket-newline`（`consistent`）
 - 环境同时开启 `builtin`、`vue`、`node`
 - 默认忽略：`src/components/ui/**`、`src-tauri/**`、`src/auto-imports.d.ts`、`src/typed-router.d.ts`、`fixtures`、`dist`
-
-## 开发
-
-```bash
-pnpm install
-
-pnpm dev        # 用 oxlint-config-inspector 调试规则
-pnpm build      # tsdown 打包到 dist/
-pnpm lint       # 检查本仓库
-pnpm fmt        # 格式化本仓库
-pnpm fmt:check  # 只校验格式
-pnpm release    # bumpp 升级版本号并打 tag
-```

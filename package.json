@@ -1,6 +1,6 @@
 {
   "name": "@cuiqg/oxc-config",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "",
   "keywords": [],
   "license": "UNLICENSED",
@@ -12,7 +12,10 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.mjs",
-    "./package.json": "./package.json"
+    "./fmt": "./dist/fmt.mjs",
+    "./lint": "./dist/lint.mjs",
+    "./oxlintrc.jsonc": "./dist/oxlintrc.jsonc",
+    "./oxfmtrc.jsonc": "./dist/oxfmtrc.jsonc"
   },
   "publishConfig": {
     "access": "public",
@@ -31,6 +34,7 @@
   "devDependencies": {
     "@cuiqg/tsc-config": "^0.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/node": "^26.6.12",
     "bumpp": "^12.3.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
